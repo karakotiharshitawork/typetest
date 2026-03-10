@@ -1,0 +1,228 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  username      String     @unique
+  password      String
+  displayName   String?
+  avatar        String?
+  bio           String?
+  role          UserRole   @default(USER)
+  theme         String     @default("light")
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  
+  // Stats
+  totalTests    Int        @default(0)
+  bestWpm       Float      @default(0)
+  averageWpm    Float      @default(0)
+  currentStreak Int        @default(0)
+  longestStreak Int        @default(0)
+  lastTestAt    DateTime?
+  
+  // Relations
+  testResults   TestResult[]
+  achievements  UserAchievement[]
+  leaderboardEntries LeaderboardEntry[]
+  preferences   UserPreference?
+  sessions      Session[]
+  practiceLog   PracticeLog[]
+  
+  @@index([email])
+  @@index([username])
+  @@index([bestWpm])
+  @@index([createdAt])
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  MODERATOR
+}
+
+model UserPreference {
+  id            String     @id @default(cuid())
+  userId        String     @unique
+  language      String     @default("en")
+  notifications Boolean    @default(true)
+  soundEnabled  Boolean    @default(true)
+  theme         String     @default("light")
+  highlightErrors Boolean  @default(true)
+  focusMode     Boolean    @default(false)
+  
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TypingTest {
+  id            String     @id @default(cuid())
+  title         String
+  content       String     @db.Text
+  difficulty    Difficulty @default(MEDIUM)
+  language      String     @default("en")
+  source        String?
+  wordCount     Int
+  createdAt     DateTime   @default(now())
+  
+  // Relations
+  testResults   TestResult[]
+  
+  @@index([difficulty])
+  @@index([wordCount])
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+  EXPERT
+}
+
+model TestResult {
+  id            String     @id @default(cuid())
+  userId        String
+  testId        String?
+  wpm           Float
+  accuracy      Float      // 0-100
+  duration      Int        // seconds
+  totalKeystrokes Int
+  correctKeystrokes Int
+  errors        Int
+  mistakeDetails Json?     // Detailed error analysis
+  rawText       String     @db.Text
+  completedAt   DateTime   @default(now())
+  
+  // Relations
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  test          TypingTest? @relation(fields: [testId], references: [id], onDelete: SetNull)
+  
+  @@index([userId])
+  @@index([wpm])
+  @@index([accuracy])
+  @@index([completedAt])
+}
+
+model PracticeLog {
+  id            String     @id @default(cuid())
+  userId        String
+  lessonType    String     // "words", "sentences", "paragraphs"
+  difficulty    Difficulty
+  wpm           Float
+  accuracy      Float
+  completedAt   DateTime   @default(now())
+  
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([completedAt])
+}
+
+model Achievement {
+  id            String     @id @default(cuid())
+  name          String     @unique
+  description   String
+  icon          String
+  condition     String     // "wpm_100", "streak_7", "accuracy_99"
+  rarity        AchievementRarity @default(COMMON)
+  
+  userAchievements UserAchievement[]
+}
+
+enum AchievementRarity {
+  COMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+model UserAchievement {
+  id            String     @id @default(cuid())
+  userId        String
+  achievementId String
+  unlockedAt    DateTime   @default(now())
+  
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, achievementId])
+  @@index([userId])
+  @@index([unlockedAt])
+}
+
+model LeaderboardEntry {
+  id            String     @id @default(cuid())
+  userId        String
+  wpm           Float
+  accuracy      Float
+  testCount     Int
+  bestWpm       Float
+  averageWpm    Float
+  rank          Int
+  timeframe     Timeframe  @default(ALL_TIME)
+  updatedAt     DateTime   @updatedAt
+  
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, timeframe])
+  @@index([rank])
+  @@index([wpm])
+  @@index([timeframe])
+  @@index([updatedAt])
+}
+
+enum Timeframe {
+  DAILY
+  WEEKLY
+  MONTHLY
+  ALL_TIME
+}
+
+model KeyboardDiagnostic {
+  id            String     @id @default(cuid())
+  userId        String?
+  keyData       Json       // Key press latency and reliability
+  stuckKeys     String[]   // Array of stuck key codes
+  missingKeys   String[]   // Array of missing key codes
+  responseTime  Float      // Average response time
+  testedAt      DateTime   @default(now())
+  
+  @@index([testedAt])
+}
+
+model Session {
+  id            String     @id @default(cuid())
+  userId        String
+  token         String     @unique
+  expiresAt     DateTime
+  createdAt     DateTime   @default(now())
+  
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Notification {
+  id            String     @id @default(cuid())
+  userId        String?
+  type          String     // "achievement", "rank_change", "record_broken"
+  title         String
+  message       String
+  read          Boolean    @default(false)
+  relatedId     String?
+  createdAt     DateTime   @default(now())
+  
+  @@index([createdAt])
+  @@index([read])
+}
+}

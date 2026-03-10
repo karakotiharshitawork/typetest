@@ -1,0 +1,151 @@
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Playfair Display', serif;
+    background:#f4ecd8;
+    color:#3a2e2a;
+    line-height:1.6;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* HEADER */
+.header{
+    background:#3a2e2a;
+    color:white;
+    padding:18px 0;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    letter-spacing:2px;
+    font-size:24px;
+}
+
+nav a{
+    color:#f4ecd8;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:15px;
+    transition:.3s;
+}
+
+nav a:hover{
+    opacity:.7;
+}
+
+/* HERO */
+.hero{
+    background:linear-gradient(rgba(58,46,42,.6), rgba(58,46,42,.6)),
+    url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=2070') center/cover;
+    color:white;
+    padding:120px 0;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    background:#3a2e2a;
+    color:#fff;
+    padding:12px 26px;
+    text-decoration:none;
+    border-radius:4px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#5a433d;
+}
+
+/* FEATURES */
+.section-title{
+    text-align:center;
+    margin:60px 0 30px;
+    font-size:28px;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:6px;
+    width:300px;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+/* HOW */
+.steps{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:60px;
+}
+
+.step{
+    background:#fff;
+    padding:18px 25px;
+    border-radius:6px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+/* CTA */
+.cta{
+    background:#3a2e2a;
+    color:white;
+    padding:60px 0;
+    text-align:center;
+}
+
+.cta h2{
+    margin-bottom:20px;
+}
+
+/* FOOTER */
+.footer{
+    background:#2a211e;
+    color:#ddd;
+    text-align:center;
+    padding:25px 0;
+    font-size:14px;
+}
