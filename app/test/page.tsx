@@ -3,8 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
-import { generateRandomParagraph, calculateWPM, calculateAccuracy } from "@/lib/typing-engine";
+import { Card } from "@/components/ui/Card"import { generateRandomParagraph, calculateWPM, calculateAccuracy } from "@/lib/typing-engine";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
 export default function TypingTestPage() {
