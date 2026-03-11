@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
-import { Card } from "@/components/ui/Card"import Link from "next/link";
+import { Card } from "@/components/ui/Card"
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export default function LoginPage() {
