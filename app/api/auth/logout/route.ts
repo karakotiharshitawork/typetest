@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-export async function POST() {    try {
+export async function POST() {   
+     try {
         // Clear the token by removing it from cookies (if used)
         const response = NextResponse.json(
             {
