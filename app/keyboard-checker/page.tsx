@@ -25,7 +25,6 @@ export default function KeyboardCheckerPage() {
 
         const handleKeyDown = (e: KeyboardEvent) => {
             const key = e.key.toUpperCase();
-            const timestamp = Date.now();
 
             setPressedKeys((prev) => new Set(prev).add(key));
 
@@ -160,8 +159,8 @@ export default function KeyboardCheckerPage() {
                         <div className="flex justify-center">
                             <button
                                 className={`px-40 py-2 rounded-lg border-2 font-semibold text-sm transition-all ${testStarted && pressedKeys.has(' ')
-                                        ? 'bg-green-500/20 border-green-500'
-                                        : 'bg-white/50 dark:bg-slate-800/50 border-white/30 dark:border-white/10'
+                                    ? 'bg-green-500/20 border-green-500'
+                                    : 'bg-white/50 dark:bg-slate-800/50 border-white/30 dark:border-white/10'
                                     }`}
                             >
                                 Space
@@ -176,8 +175,8 @@ export default function KeyboardCheckerPage() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         className={`p-6 rounded-xl border-2 ${allKeysWorking
-                                ? 'bg-green-500/10 border-green-500 text-green-700 dark:text-green-300'
-                                : 'bg-red-500/10 border-red-500 text-red-700 dark:text-red-300'
+                            ? 'bg-green-500/10 border-green-500 text-green-700 dark:text-green-300'
+                            : 'bg-red-500/10 border-red-500 text-red-700 dark:text-red-300'
                             }`}
                     >
                         <div className="flex items-center gap-3">

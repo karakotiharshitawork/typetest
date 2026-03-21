@@ -45,37 +45,35 @@ export default function ProfilePage() {
         setBio(data.user.bio || "");
       }
     } catch (error) {
-      console.error("Failed to fetch stats:", error);
-    } finally {
-      setLoading(false);
-    }
+  \n      // Silent fail, stats will be empty\n    } finally {
+  setLoading(false);
+}
   };
 
-  const handleSaveProfile = async () => {
-    const token = localStorage.getItem("token");
-    if (!token) return;
+const handleSaveProfile = async () => {
+  const token = localStorage.getItem("token");
+  if (!token) return;
 
-    try {
-      const response = await fetch("/api/users/profile", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          displayName,
-          bio,
-        }),
-      });
+  try {
+    const response = await fetch("/api/users/profile", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        displayName,
+        bio,
+      }),
+    });
 
-      if (response.ok) {
-        const data = await response.json();
-        setUser(data.user);
-        setIsEditing(false);
-      }
-    } catch (error) {
-      console.error("Failed to update profile:", error);
+    if (response.ok) {
+      const data = await response.json();
+      setUser(data.user);
+      setIsEditing(false);
     }
+  } catch (error) {
+  \n      // Silent fail\n    }
   };
 
   if (loading) {

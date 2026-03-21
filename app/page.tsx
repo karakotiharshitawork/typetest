@@ -1,14 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { BarChart3, Zap, Trophy, Target, Users, TrendingUp, ArrowRight, Sparkles, Clock, BookOpen, Gamepad2, Star, CheckCircle } from 'lucide-react';
+import { BarChart3, Zap, Trophy, Target, Users, TrendingUp, ArrowRight, Clock, BookOpen, Gamepad2, Star, CheckCircle } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 
 export default function LandingPage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -55,7 +54,7 @@ export default function LandingPage() {
           transition={{ delay: 0.3 }}
           className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-10"
         >
-          TypenTest is the ultimate typing speed platform. Practice with engaging games, track your progress with advanced analytics, and compete with millions of typists worldwide.
+          typeNtest is the ultimate typing speed platform. Practice with engaging games, track your progress with advanced analytics, and compete with millions of typists worldwide.
         </motion.p>
 
         <motion.div
@@ -108,6 +107,51 @@ export default function LandingPage() {
         </motion.div>
       </motion.section>
 
+      {/* QUICK LINKS: direct navigation cards */}
+      <motion.section
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+      >
+        <h3 className="text-2xl font-bold mb-6">Quick Links</h3>
+        <div className="grid md:grid-cols-5 gap-4">
+          <Link href="/typing-test">
+            <Card className="p-4 hover:shadow-glow-purple cursor-pointer">
+              <CardTitle>Typing Test</CardTitle>
+              <CardDescription className="text-sm">Start a timed typing test</CardDescription>
+            </Card>
+          </Link>
+
+          <Link href="/practice">
+            <Card className="p-4 hover:shadow-glow-purple cursor-pointer">
+              <CardTitle>Practice</CardTitle>
+              <CardDescription className="text-sm">Practice lessons and drills</CardDescription>
+            </Card>
+          </Link>
+
+          <Link href="/shortcuts/windows">
+            <Card className="p-4 hover:shadow-glow-purple cursor-pointer">
+              <CardTitle>Shortcuts</CardTitle>
+              <CardDescription className="text-sm">Windows & Mac shortcuts</CardDescription>
+            </Card>
+          </Link>
+
+          <Link href="/dashboard">
+            <Card className="p-4 hover:shadow-glow-purple cursor-pointer">
+              <CardTitle>Dashboard</CardTitle>
+              <CardDescription className="text-sm">View your analytics</CardDescription>
+            </Card>
+          </Link>
+
+          <Link href="/profile">
+            <Card className="p-4 hover:shadow-glow-purple cursor-pointer">
+              <CardTitle>Profile</CardTitle>
+              <CardDescription className="text-sm">Manage your account</CardDescription>
+            </Card>
+          </Link>
+        </div>
+      </motion.section>
+
       {/* SECTION 2: WHY TYPING SPEED MATTERS */}
       <motion.section
         initial={{ opacity: 0 }}
@@ -146,19 +190,122 @@ export default function LandingPage() {
               +60 WPM
             </div>
             <p className="text-center text-slate-600 dark:text-slate-300">
-              Average improvement from TypenTest users in 3 months
+              Average improvement from typeNtest users in 3 months
             </p>
           </motion.div>
         </div>
       </motion.section>
 
-      {/* SECTION 3: PLATFORM BENEFITS */}
+      {/* SECTION 3: KEYBOARD SHOWCASE */}
       <motion.section
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
       >
-        <h2 className="text-4xl font-bold text-center mb-12">Why Choose TypenTest?</h2>
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold mb-4">Master Your Equipment</h2>
+          <p className="text-lg text-slate-600 dark:text-slate-300">Optimize your keyboard setup and typing technique</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          {/* Left: Mechanical Keyboard */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            whileHover={{ scale: 1.05, y: -10 }}
+            transition={{ duration: 0.3 }}
+            className="relative group"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-pastel-purple-dark/20 to-pastel-blue-dark/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div className="relative bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl p-8 border-2 border-pastel-purple-light/30 backdrop-blur-sm overflow-hidden">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-pastel-purple-light/10 rounded-full blur-3xl"></div>
+              <img
+                src="/images/keyboard-pink.jpg"
+                alt="Pink Mechanical Keyboard"
+                className="w-full h-64 object-cover rounded-2xl shadow-2xl relative z-10"
+              />
+              <div className="mt-6 relative z-10">
+                <h3 className="text-2xl font-bold text-white mb-2">Premium Mechanical</h3>
+                <p className="text-slate-300 mb-4">High-quality mechanical keyboards provide tactile feedback and durability for serious typists.</p>
+                <div className="flex gap-2">
+                  <span className="px-3 py-1 bg-pastel-purple-light/20 text-pastel-purple-dark rounded-full text-sm font-semibold">Low Latency</span>
+                  <span className="px-3 py-1 bg-pastel-blue-light/20 text-pastel-blue-dark rounded-full text-sm font-semibold">Responsive</span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right: Compact Keyboard */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            whileHover={{ scale: 1.05, y: -10 }}
+            transition={{ duration: 0.3 }}
+            className="relative group"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-pink-500/20 to-pastel-purple-dark/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div className="relative bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-8 border-2 border-amber-200/50 backdrop-blur-sm overflow-hidden">
+              <div className="absolute bottom-0 left-0 w-40 h-40 bg-pink-500/10 rounded-full blur-3xl"></div>
+              <img
+                src="/images/keyboard-brown.jpg"
+                alt="Brown Compact Keyboard"
+                className="w-full h-64 object-cover rounded-2xl shadow-2xl relative z-10"
+              />
+              <div className="mt-6 relative z-10">
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">Minimalist Design</h3>
+                <p className="text-slate-700 mb-4">Compact and efficient keyboards maximize desk space while maintaining typing performance.</p>
+                <div className="flex gap-2">
+                  <span className="px-3 py-1 bg-amber-100/80 text-amber-900 rounded-full text-sm font-semibold">Portable</span>
+                  <span className="px-3 py-1 bg-orange-100/80 text-orange-900 rounded-full text-sm font-semibold">Efficient</span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Additional info cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="mt-12 grid md:grid-cols-3 gap-6"
+        >
+          <Link href="/keyboard-checker">
+            <Card className="text-center hover:shadow-glow-purple transition-all cursor-pointer h-full">
+              <CardHeader>
+                <div className="text-4xl mb-3">⌨️</div>
+                <CardTitle>Keyboard Diagnostics</CardTitle>
+                <CardDescription>Test your keyboard response time and identify issues</CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+          <Link href="/practice">
+            <Card className="text-center hover:shadow-glow-purple transition-all cursor-pointer h-full">
+              <CardHeader>
+                <div className="text-4xl mb-3">🎯</div>
+                <CardTitle>Typing Technique</CardTitle>
+                <CardDescription>Learn proper finger placement and posture</CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+          <Link href="/typing-test">
+            <Card className="text-center hover:shadow-glow-purple transition-all cursor-pointer h-full">
+              <CardHeader>
+                <div className="text-4xl mb-3">⚡</div>
+                <CardTitle>Performance Tips</CardTitle>
+                <CardDescription>Optimize your setup for maximum speed</CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+        </motion.div>
+      </motion.section>
+
+      {/* SECTION 4: PLATFORM BENEFITS */}
+      <motion.section
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+      >
+        <h2 className="text-4xl font-bold text-center mb-12">Why Choose typeNtest?</h2>
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -166,32 +313,34 @@ export default function LandingPage() {
           className="grid md:grid-cols-3 gap-6"
         >
           {[
-            { icon: Zap, title: 'Lightning Fast', desc: 'Real-time feedback as you type' },
-            { icon: TrendingUp, title: 'Detailed Analytics', desc: 'Track every aspect of your progress' },
-            { icon: Trophy, title: 'Compete Globally', desc: 'Climb the worldwide leaderboard' },
-            { icon: Gamepad2, title: 'Gamified Learning', desc: 'Fun mini-games to improve skills' },
-            { icon: Target, title: 'Personalized Goals', desc: 'Custom challenges based on your level' },
-            { icon: BookOpen, title: 'Structured Lessons', desc: 'From beginner to expert typing' },
+            { icon: Zap, title: 'Lightning Fast', desc: 'Real-time feedback as you type', link: '/typing-test' },
+            { icon: TrendingUp, title: 'Detailed Analytics', desc: 'Track every aspect of your progress', link: '/dashboard' },
+            { icon: Trophy, title: 'Compete Globally', desc: 'Climb the worldwide leaderboard', link: '/leaderboard' },
+            { icon: Gamepad2, title: 'Gamified Learning', desc: 'Fun mini-games to improve skills', link: '/games' },
+            { icon: Target, title: 'Personalized Goals', desc: 'Custom challenges based on your level', link: '/practice' },
+            { icon: BookOpen, title: 'Structured Lessons', desc: 'From beginner to expert typing', link: '/practice' },
           ].map((benefit, idx) => {
             const Icon = benefit.icon;
             return (
               <motion.div key={idx} variants={itemVariants}>
-                <Card className="text-center hover:shadow-glow-purple transition-all group h-full">
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-pastel-purple-light to-pastel-blue-light flex items-center justify-center mx-auto mb-4 group-hover:shadow-glow-purple">
-                      <Icon className="w-6 h-6 text-pastel-purple-dark" />
-                    </div>
-                    <CardTitle>{benefit.title}</CardTitle>
-                    <CardDescription>{benefit.desc}</CardDescription>
-                  </CardHeader>
-                </Card>
+                <Link href={benefit.link}>
+                  <Card className="text-center hover:shadow-glow-purple transition-all group h-full cursor-pointer">
+                    <CardHeader>
+                      <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-pastel-purple-light to-pastel-blue-light flex items-center justify-center mx-auto mb-4 group-hover:shadow-glow-purple">
+                        <Icon className="w-6 h-6 text-pastel-purple-dark" />
+                      </div>
+                      <CardTitle>{benefit.title}</CardTitle>
+                      <CardDescription>{benefit.desc}</CardDescription>
+                    </CardHeader>
+                  </Card>
+                </Link>
               </motion.div>
             );
           })}
         </motion.div>
       </motion.section>
 
-      {/* SECTION 4: FEATURE CARDS */}
+      {/* SECTION 5: FEATURE CARDS */}
       <motion.section
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -244,7 +393,7 @@ export default function LandingPage() {
         </div>
       </motion.section>
 
-      {/* SECTION 5: TYPING STATS VISUALIZATION */}
+      {/* SECTION 6: TYPING STATS VISUALIZATION */}
       <motion.section
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -273,7 +422,7 @@ export default function LandingPage() {
         </div>
       </motion.section>
 
-      {/* SECTION 6: TESTIMONIALS */}
+      {/* SECTION 7: TESTIMONIALS */}
       <motion.section
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -290,7 +439,7 @@ export default function LandingPage() {
             {
               name: 'Alex Johnson',
               role: 'Software Developer',
-              text: 'TypenTest helped me improve from 65 WPM to 120 WPM in just 2 months. The games are addictive!',
+              text: 'typeNtest helped me improve from 65 WPM to 120 WPM in just 2 months. The games are addictive!',
               stars: 5,
             },
             {
@@ -330,13 +479,13 @@ export default function LandingPage() {
         </motion.div>
       </motion.section>
 
-      {/* SECTION 7: HOW IT WORKS */}
+      {/* SECTION 8: HOW IT WORKS */}
       <motion.section
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
       >
-        <h2 className="text-4xl font-bold text-center mb-12">How TypenTest Works</h2>
+        <h2 className="text-4xl font-bold text-center mb-12">How typeNtest Works</h2>
         <div className="space-y-8">
           {[
             {
@@ -397,27 +546,31 @@ export default function LandingPage() {
               icon: '📖',
               title: 'Typing Guide',
               desc: 'Complete guide from beginner to professional typing',
+              link: '/practice',
             },
             {
               icon: '🎬',
               title: 'Video Tutorials',
               desc: 'Step-by-step video lessons and technique demonstrations',
+              link: '/media',
             },
             {
               icon: '📊',
               title: 'Research Articles',
               desc: 'Scientific studies on typing improvement and best practices',
+              link: '/media',
             },
           ].map((resource, idx) => (
-            <motion.div
-              key={idx}
-              whileHover={{ y: -5 }}
-              className="p-8 bg-gradient-to-br from-pastel-purple-light/20 to-pastel-blue-light/20 rounded-xl border border-pastel-purple-light/30 text-center"
-            >
-              <div className="text-5xl mb-4">{resource.icon}</div>
-              <h3 className="font-bold text-lg mb-2">{resource.title}</h3>
-              <p className="text-slate-600 dark:text-slate-300 text-sm">{resource.desc}</p>
-            </motion.div>
+            <Link key={idx} href={resource.link}>
+              <motion.div
+                whileHover={{ y: -5 }}
+                className="p-8 bg-gradient-to-br from-pastel-purple-light/20 to-pastel-blue-light/20 rounded-xl border border-pastel-purple-light/30 text-center cursor-pointer h-full"
+              >
+                <div className="text-5xl mb-4">{resource.icon}</div>
+                <h3 className="font-bold text-lg mb-2">{resource.title}</h3>
+                <p className="text-slate-600 dark:text-slate-300 text-sm">{resource.desc}</p>
+              </motion.div>
+            </Link>
           ))}
         </div>
         <div className="text-center mt-12">
@@ -438,7 +591,7 @@ export default function LandingPage() {
         <div className="bg-gradient-to-r from-pastel-purple-light/20 to-pastel-blue-light/20 rounded-3xl p-12 border border-pastel-purple-light/30 backdrop-blur-sm">
           <h2 className="text-4xl font-bold mb-6">Ready to Master Typing?</h2>
           <p className="text-xl text-slate-600 dark:text-slate-300 mb-8">
-            Join thousands of typists improving their skills every day with TypenTest
+            Join thousands of typists improving their skills every day with typeNtest
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/signup">

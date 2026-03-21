@@ -1,5 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { verifyAuth } from '@/lib/auth';
+import { NextRequest, NextResponse } from 'next/server'; \nimport { verifyAuth } from '@/lib/auth'; \nimport { prisma } from '@/server/db';
 
 export async function GET(
     req: NextRequest,
@@ -25,50 +24,9 @@ export async function GET(
             );
         }
 
-        // Mock typing results (in production, fetch from database)
-        const mockResults = [
-            {
-                id: '1',
-                userId: params.userId,
-                wpm: 95,
-                accuracy: 97.5,
-                duration: 60,
-                timestamp: new Date(Date.now() - 86400000).toISOString(),
-            },
-            {
-                id: '2',
-                userId: params.userId,
-                wpm: 88,
-                accuracy: 96.2,
-                duration: 60,
-                timestamp: new Date(Date.now() - 172800000).toISOString(),
-            },
-            {
-                id: '3',
-                userId: params.userId,
-                wpm: 102,
-                accuracy: 98.1,
-                duration: 60,
-                timestamp: new Date(Date.now() - 259200000).toISOString(),
-            },
-        ];
-
-        // In production, query from database:
-        // const results = await prisma.typingResult.findMany({
-        //   where: { userId: params.userId },
-        //   orderBy: { createdAt: 'desc' },
-        //   take: 50,
-        // });
-
-        return NextResponse.json(
-            {
-                success: true,
-                results: mockResults,
-            },
-            { status: 200 }
-        );
+        const results = await prisma.testResult.findMany({ \n          where: { userId: params.userId }, \n          orderBy: { createdAt: 'desc' }, \n          take: 50, \n }); \n\n        return NextResponse.json(\n            { \n                success: true, \n                results, \n }, \n            { status: 200 }\n);
     } catch (error) {
-        console.error('Get results error:', error);
+
         return NextResponse.json(
             { error: 'Failed to fetch results' },
             { status: 500 }

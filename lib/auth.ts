@@ -27,7 +27,7 @@ export async function createToken(payload: Record<string, any>, expiresIn: strin
 
     return token;
   } catch (err) {
-    console.error('Error creating token:', err);
+
     return null;
   }
 }
@@ -52,7 +52,7 @@ export async function hashPassword(password: string): Promise<string> {
     const hashedPassword = await bcrypt.hash(password, salt);
     return hashedPassword;
   } catch (err) {
-    console.error('Error hashing password:', err);
+
     throw new Error('Failed to hash password');
   }
 }
@@ -64,7 +64,7 @@ export async function comparePassword(password: string, hash: string): Promise<b
   try {
     return await bcrypt.compare(password, hash);
   } catch (err) {
-    console.error('Error comparing password:', err);
+
     return false;
   }
 }

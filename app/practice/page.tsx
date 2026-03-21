@@ -124,8 +124,8 @@ export default function PracticePage() {
                 key={lesson.id}
                 onClick={() => handleStartPractice(lesson)}
                 className={`w-full p-4 rounded-xl text-left transition-all ${selected?.id === lesson.id
-                    ? 'bg-gradient-to-r from-pastel-purple-dark to-pastel-blue-dark text-white shadow-lg'
-                    : 'bg-white/50 dark:bg-slate-800/50 text-slate-900 dark:text-white hover:bg-white/70'
+                  ? 'bg-gradient-to-r from-pastel-purple-dark to-pastel-blue-dark text-white shadow-lg'
+                  : 'bg-white/50 dark:bg-slate-800/50 text-slate-900 dark:text-white hover:bg-white/70'
                   }`}
               >
                 <div className="font-semibold">{lesson.title}</div>

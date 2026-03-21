@@ -12,10 +12,7 @@ import {
     Code,
     Target,
     BarChart3,
-    Users,
     Star,
-    Lock,
-    Bell,
 } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';

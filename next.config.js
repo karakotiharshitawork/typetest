@@ -11,6 +11,9 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: false,
   },
+  // Optimize for faster builds
+  optimizeFonts: false,
+  poweredByHeader: false,
 };
 
 module.exports = nextConfig;

@@ -7,12 +7,12 @@ import Button from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { TypingEngine } from '@/lib/typing-engine';
 
-const SAMPLE_TEXT = "The quick brown fox jumps over the lazy dog. TypenTest helps you improve your typing speed and accuracy with real-time analytics and personalized practice routines. You can track your progress, compete on global leaderboards, and master keyboard shortcuts to boost your productivity.";
+const SAMPLE_TEXT = "The quick brown fox jumps over the lazy dog. typeNtest helps you improve your typing speed and accuracy with real-time analytics and personalized practice routines. You can track your progress, compete on global leaderboards, and master keyboard shortcuts to boost your productivity.";
 
 const TIMER_OPTIONS = [15, 30, 60, 120];
 
 export default function TypingTestPage() {
-    const [testText] = useState(SAMPLE_TEXT);
+    const [testText, setTestText] = useState(SAMPLE_TEXT);
     const [userInput, setUserInput] = useState('');
     const [isActive, setIsActive] = useState(false);
     const [timeLeft, setTimeLeft] = useState(60);
@@ -186,8 +186,8 @@ export default function TypingTestPage() {
                                             }}
                                             disabled={isActive}
                                             className={`px-4 py-2 rounded-lg font-semibold transition-all ${selectedTime === time
-                                                    ? 'bg-gradient-to-r from-pastel-purple-dark to-pastel-blue-dark text-white shadow-lg'
-                                                    : 'bg-white/50 dark:bg-slate-800/50 text-slate-900 dark:text-white hover:bg-white/70'
+                                                ? 'bg-gradient-to-r from-pastel-purple-dark to-pastel-blue-dark text-white shadow-lg'
+                                                : 'bg-white/50 dark:bg-slate-800/50 text-slate-900 dark:text-white hover:bg-white/70'
                                                 }`}
                                         >
                                             {time}s

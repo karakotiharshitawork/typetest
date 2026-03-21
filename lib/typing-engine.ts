@@ -184,7 +184,6 @@ export class TypingEngine {
    */
   public getStats(): TypingStats {
     const elapsed = this.getElapsedSeconds();
-    const minutes = Math.max(elapsed / 60, 0.016667); // Minimum 1 second
 
     return {
       wpm: this.calculateWPM(),
@@ -346,6 +345,13 @@ export function generateRandomParagraph(): string {
     "Music is a universal language that transcends cultural boundaries. From classical symphonies to modern pop hits, music has the power to evoke emotions and create memorable experiences. Learning an instrument can enhance cognitive abilities and provide a creative outlet.",
     "Artificial intelligence is transforming numerous industries and aspects of society. Machine learning algorithms can analyze vast datasets and make predictions with remarkable accuracy. As AI continues to advance, it raises important questions about ethics, privacy, and the future of work.",
     "Traveling opens our eyes to new cultures, cuisines, and perspectives. Exploring different parts of the world helps us understand the diversity of human experience. Whether it's a nearby city or a distant continent, every journey offers opportunities for personal growth and discovery.",
+    "The importance of physical exercise cannot be overstated. Regular workouts improve cardiovascular health, build muscle strength, and boost mental well-being. Whether you prefer running, swimming, yoga, or team sports, finding an activity you enjoy makes fitness sustainable and enjoyable.",
+    "Reading is one of the most rewarding hobbies anyone can develop. Books transport us to different worlds, introduce us to fascinating characters, and expand our knowledge on countless subjects. A good book can provide comfort, entertainment, education, and inspiration all in one experience.",
+    "Financial literacy is an essential life skill that impacts our long-term success. Understanding budgeting, saving, investing, and debt management empowers individuals to make informed decisions about their money. Starting early with financial education can lead to greater wealth and security later in life.",
+    "Climate change represents one of the greatest challenges facing humanity today. Rising temperatures, melting ice caps, and extreme weather events threaten ecosystems and human populations worldwide. Addressing this crisis requires global cooperation, sustainable practices, and commitment to environmental protection.",
+    "The digital age has transformed how businesses operate and interact with customers. E-commerce, social media, and data analytics have created new opportunities and challenges. Companies that embrace digital transformation and adapt to changing consumer expectations are more likely to thrive in competitive markets.",
+    "Education is the foundation of personal and societal development. Quality education empowers individuals to achieve their potential, pursue meaningful careers, and contribute to their communities. Accessible and equitable education systems are crucial for breaking cycles of poverty and creating opportunities for all.",
+    "Mental health is just as important as physical health, yet it often receives less attention. Managing stress, practicing mindfulness, seeking support when needed, and maintaining healthy relationships are all vital for overall well-being. Normalizing conversations about mental health reduces stigma and encourages people to seek help."
   ];
 
   return paragraphs[Math.floor(Math.random() * paragraphs.length)];

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
-import { Card } from "@/components/ui/Card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -16,7 +16,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -41,8 +41,9 @@ export default function LoginPage() {
 
       // Redirect to dashboard
       router.push("/dashboard");
-    } catch (err: any) {
-      setError(err.message || "An error occurred");
+    } catch (err) {
+      const error = err as Error;
+      setError(error.message || "An error occurred");
     } finally {
       setLoading(false);
     }
@@ -64,54 +65,60 @@ export default function LoginPage() {
         </Link>
 
         <Card variant="elevated" className="bg-slate-800 border-slate-700">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+          <CardHeader>
+            <CardTitle className="text-center text-3xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
               Welcome Back
-            </h1>
-            <p className="text-gray-400 mt-2">Sign in to your account</p>
-          </div>
+            </CardTitle>
+            <p className="text-center text-gray-400 mt-2 text-sm">Sign in to your account</p>
+          </CardHeader>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <Input
-              type="email"
-              placeholder="Email address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={loading}
-              required
-            />
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <Input
+                type="email"
+                placeholder="Email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
+                required
+              />
 
-            <Input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={loading}
-              required
-            />
+              <Input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
+                required
+              />
 
-            {error && (
-              <div className="bg-red-500/10 border border-red-500 text-red-300 px-4 py-3 rounded-lg">
-                {error}
-              </div>
-            )}
+              {error && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="bg-red-500/10 border border-red-500 text-red-300 px-4 py-3 rounded-lg text-sm"
+                >
+                  {error}
+                </motion.div>
+              )}
 
-            <Button
-              type="submit"
-              className="w-full"
-              size="lg"
-              disabled={loading}
-            >
-              {loading ? "Signing in..." : "Sign In"}
-            </Button>
-          </form>
+              <Button
+                type="submit"
+                className="w-full"
+                size="lg"
+                disabled={loading}
+              >
+                {loading ? "Signing in..." : "Sign In"}
+              </Button>
+            </form>
 
-          <div className="mt-6 text-center text-gray-400">
-            Don't have an account?{" "}
-            <Link href="/signup" className="text-blue-400 hover:text-blue-300">
-              Sign up
-            </Link>
-          </div>
+            <div className="mt-6 text-center text-gray-400 text-sm">
+              Don't have an account?{" "}
+              <Link href="/signup" className="text-blue-400 hover:text-blue-300 font-semibold">
+                Sign up
+              </Link>
+            </div>
+          </CardContent>
         </Card>
       </motion.div>
     </div>

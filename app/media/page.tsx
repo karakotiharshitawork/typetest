@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { BookOpen, Video, Link as LinkIcon, ArrowRight } from 'lucide-react';
+import { Link as LinkIcon, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 
@@ -71,7 +71,7 @@ const MediaPage = () => {
         {
             id: 6,
             title: 'From 50 to 150 WPM: A Beginner\u0027s Transformation',
-            excerpt: 'Real success story from a TypenTest user who tripled their typing speed in 3 months.',
+            excerpt: 'Real success story from a typeNtest user who tripled their typing speed in 3 months.',
             author: 'Featured User',
             date: '2024-11-20',
             category: 'Story',
@@ -169,20 +169,6 @@ const MediaPage = () => {
         },
     ];
 
-    const allItems = [
-        ...blogs.map(b => ({ ...b, type: 'blog' })),
-        ...videos.map(v => ({ ...v, type: 'video' })),
-        ...sources.map(s => ({ ...s, type: 'source' })),
-    ];
-
-    const filtered = selectedCategory === 'all'
-        ? allItems
-        : selectedCategory === 'blogs'
-            ? blogs
-            : selectedCategory === 'videos'
-                ? videos
-                : sources;
-
     return (
         <div className="min-h-screen bg-gradient-to-br from-cream to-white dark:from-slate-900 dark:to-slate-800">
             {/* Hero */}
@@ -219,8 +205,8 @@ const MediaPage = () => {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             className={`px-6 py-2 rounded-full font-semibold transition-all ${selectedCategory === filter.value
-                                    ? 'bg-pastel-purple-dark text-white shadow-glow-purple'
-                                    : 'bg-white/50 dark:bg-white/5 border border-pastel-purple-light/30 text-slate-700 dark:text-slate-300'
+                                ? 'bg-pastel-purple-dark text-white shadow-glow-purple'
+                                : 'bg-white/50 dark:bg-white/5 border border-pastel-purple-light/30 text-slate-700 dark:text-slate-300'
                                 }`}
                         >
                             {filter.label}

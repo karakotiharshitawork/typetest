@@ -2,14 +2,12 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Gamepad2, Zap, Trophy, Clock, Target } from 'lucide-react';
+import { Zap, Trophy, Clock, Target } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 
 const GamesPage = () => {
     const [selectedGame, setSelectedGame] = useState<string | null>(null);
-    const [gameScore, setGameScore] = useState(0);
-    const [gameActive, setGameActive] = useState(false);
 
     const containerVariants = {
         hidden: { opacity: 0 },

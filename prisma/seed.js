@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('Seeding database...');
+
 
   // Create test users
   const user1 = await prisma.user.upsert({
@@ -43,7 +43,7 @@ async function main() {
     },
   });
 
-  console.log('Created users:', { user1, user2, user3 });
+
 
   // Create typing tests
   const test1 = await prisma.typingTest.create({
@@ -62,7 +62,7 @@ async function main() {
     },
   });
 
-  console.log('Created tests:', { test1, test2 });
+
 
   // Create test results
   const result1 = await prisma.testResult.create({
@@ -107,7 +107,7 @@ async function main() {
     },
   });
 
-  console.log('Created test results:', { result1, result2, result3 });
+
 
   // Create leaderboard entries
   await prisma.leaderboardEntry.upsert({
@@ -170,27 +170,51 @@ async function main() {
     },
   });
 
-  console.log('Created leaderboard entries');
 
-  // Create achievements
-  await prisma.achievement.create({
-    data: {
-      userId: user1.id,
+
+  // Create achievements (global ones)
+  const speedDemon = await prisma.achievement.upsert({
+    where: { name: 'Speed Demon' },
+    update: {},
+    create: {
       name: 'Speed Demon',
       description: 'Achieved 100+ WPM',
-    },
+      icon: '⚡',
+      condition: 'wpm_100',
+      rarity: 'RARE'
+    }
   });
 
-  await prisma.achievement.create({
-    data: {
-      userId: user3.id,
+  const perfectAcc = await prisma.achievement.upsert({
+    where: { name: 'Perfect Accuracy' },
+    update: {},
+    create: {
       name: 'Perfect Accuracy',
       description: 'Achieved 99%+ accuracy',
-    },
+      icon: '🎯',
+      condition: 'accuracy_99',
+      rarity: 'EPIC'
+    }
   });
 
-  console.log('Created achievements');
-  console.log('Seeding complete!');
+  // Assign to users via UserAchievement
+  await prisma.userAchievement.create({
+    data: {
+      userId: user1.id,
+      achievementId: speedDemon.id
+    }
+  });
+
+  await prisma.userAchievement.create({
+    data: {
+      userId: user3.id,
+      achievementId: perfectAcc.id
+    }
+  });
+
+
+
+
 }
 
 main()
@@ -198,7 +222,7 @@ main()
     await prisma.$disconnect();
   })
   .catch(async (e) => {
-    console.error(e);
+
     await prisma.$disconnect();
     process.exit(1);
   });
